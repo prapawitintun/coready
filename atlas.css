@@ -1,0 +1,63 @@
+#map{scroll-margin-top:1.3rem;margin:2rem 0 2.5rem;padding-top:1.3rem;border-top:1px solid}
+.atlasHeading,.mapControls,.mapMeta,.mapActions{display:flex;align-items:center;gap:.6rem}
+.atlasHeading{gap:1rem;margin-bottom:1.25rem}
+.atlasHeading h3{font-size:clamp(2.2rem,3vw,4rem)}
+#mapCount{border-radius:2rem;background:var(--sun);padding:.3rem .8rem;white-space:nowrap}
+#mapClear,.mapActions a,.atlasHelp a{text-decoration:underline;text-underline-offset:.18em}
+#mapClear{margin-left:auto}
+.categoryDot{display:inline-block;width:.85rem;height:.85rem;border-radius:50%;border:1.2px solid var(--ink);flex-shrink:0}
+[aria-pressed=true] .categoryDot{border-color:white}
+.atlasLayout{border:1.4px solid;display:grid;grid-template-columns:minmax(0,1fr) clamp(22.5rem,29vw,31rem);background:white}
+.atlasLeft{display:flex;flex-direction:column;min-width:0;background:#e5eff2}
+.mapControls{padding:.85rem 1rem;gap:.5rem;flex-wrap:wrap}
+.mapControls button{display:grid;place-content:center;min-height:2.6rem;background:white;border:1px solid;border-radius:3rem;padding:.4rem 1rem;font-size:.95rem}
+.mapControls button:is(#zoomOut,#zoomIn){font-size:1.55rem;width:2.6rem;line-height:1;padding:0}
+#zoomOut{margin-left:auto}
+.mapControls button:hover:enabled{background:var(--sun)}
+.mapControls button:disabled{cursor:default;opacity:.46}
+#viewport{position:relative;flex:1;min-height:clamp(22rem,34vw,50rem);overflow:hidden;touch-action:none;cursor:grab;isolation:isolate;user-select:none}
+#viewport:active{cursor:grabbing}
+#viewport:focus-visible{outline:3px solid #2964d3;outline-offset:-3px}
+#world,#pins{display:block;position:absolute;inset:0;width:100%;height:100%}
+.pin{width:2.2rem;height:2.2rem;border-radius:50%;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center}
+.pin::before{content:'';position:absolute;border-radius:50%;width:1.02rem;height:1.02rem;background:var(--dot);border:1.6px solid var(--ink);box-shadow:0 0 0 2px #ffffffd9}
+.pin.grouped::before{width:1.89rem;height:1.89rem}
+.pin span{position:relative;color:white;display:grid;place-content:center}
+.pin.grouped span{background:var(--ink);border-radius:50%;font-weight:bold;font-size:.875rem;width:1.38rem;height:1.38rem}
+.pin[aria-pressed=true]::before{box-shadow:0 0 0 3px white,0 0 0 5px #161512}
+.pin[aria-pressed=true],.pin:hover,.pin:focus-visible{z-index:1}
+.pin:hover,.pin:focus-visible{transform:translate(-50%,-50%) scale(1.18)}
+#mapTip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:white;max-width:min(calc(100% - 10px),19rem);padding:.55rem .85rem;font-size:.9rem;line-height:1.3}
+.atlasHelp{padding:1rem 1.2rem}
+.atlasHelp p+p,.mapDisclaimer{font-size:.875rem;color:#435357;margin-top:.5rem}
+.mapDisclaimer{margin-top:1rem}
+#atlasSidebar{padding:clamp(1rem,1.5vw,2rem);border-left:1px solid;min-width:0;scroll-margin:1rem}
+#mapChoice{width:100%;border:1px solid;min-height:2.7rem;border-radius:2rem;padding:.55rem 2.45rem .55rem .95rem;text-overflow:ellipsis;cursor:pointer;margin:.35rem 0 1.2rem}
+#pickLabel,.geo-caption{font-size:.875rem;text-transform:uppercase;letter-spacing:.025em}
+.mapMeta{font-size:.95rem;line-height:1.25}
+#mapInfo h3{font-size:clamp(1.7rem,2.05vw,2.55rem);letter-spacing:-.045em;line-height:1.03;margin:.55rem 0 .85rem}
+.geometryCard{border-top:1px solid;margin-top:1.1rem;padding-top:1rem}
+.geometryCard h4{font-size:1.25rem;font-weight:500;letter-spacing:-.03em;line-height:1.12;margin:.28rem 0 .75rem}
+.geometryCard svg{display:block;width:100%;height:6.5rem;background-color:#f6f5ee;background-image:radial-gradient(#d8d7cd .7px,transparent .9px);background-size:10px 10px;margin-bottom:.8rem}
+#body .geometryCard svg{height:9rem}
+.mapActions{margin-top:1.15rem;gap:1.1rem;flex-wrap:wrap}
+.mapActions a{font-size:.92rem}
+#resetMapFilters{margin-top:1rem}
+@media (max-width:1080px){nav{gap:1.1rem}}
+@media (max-width:900px){
+.atlasLayout{grid-template-columns:1fr}
+#atlasSidebar{border-left:none;border-top:1px solid}
+#viewport{min-height:0;flex:none;height:52vw}
+#mapInfo h3{font-size:2rem}
+}
+@media (max-width:560px){
+#viewport{height:68vw;min-height:15rem}
+.mapControls{padding:.65rem;gap:.4rem}
+.mapControls button{padding:.3rem .65rem;font-size:.875rem}
+.atlasHelp{padding:.8rem;font-size:.95rem}
+.atlasHeading{gap:.5rem;flex-wrap:wrap}
+.atlasHeading h3{font-size:1.9rem}
+#mapClear{font-size:.875rem}
+#mapCount{font-size:.875rem;padding:.25rem .65rem}
+#filters .pill{min-height:2.6rem;padding-inline:.68rem;font-size:.82rem;gap:.35rem}
+}

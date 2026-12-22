@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-Ready — Co-Design Before Disaster</title>
+<meta name="description" content="Find community-led projects, host an earthquake workshop, and document how local knowledge changes disaster planning.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 62 52">
+<path fill="currentColor" d="M0 14 22 2l17 8L62 0v8L39 18l-17-8L0 22Zm0 14 22-12 17 8 23-10v8L39 32l-17-8L0 36Zm0 14 22-12 17 8 23-10v8L39 46l-17-8L0 50Z"/>
+</symbol>
+</defs></svg>
+<header><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Co-Ready</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#designs">Designs</a><a href="#workshops">Workshops</a><a href="#map">World map</a><a href="#communities">Communities</a><a href="#resources">Resources</a><button data-about>About</button><button class="pill" data-notes>Field notes <span id="number"></span></button></nav></header>
+<main>
+<section class="intro">
+<div class="introTitle"><h1>Co-Design<br>Before Disaster</h1><p class="credit">Curated by <b>Prapawit Intun (Pam)</b></p></div>
+<div class="mission"><p>Co-Ready collects design ideas and community projects that help people prepare for disasters. Based in Cambridge, Massachusetts, we connect residents, builders and designers across borders.</p><p>How would you change the shape of a home, a school or a public square? Compare two models and decide what to test with your neighbors.</p><div class="actions"><a href="#designs" class="pill yellow">Explore designs</a><a class="pill" href="#map">Find a community</a></div></div></section>
+<section id="designs"><div class="row"><h2>Design collection</h2><button class="pill" data-challenge>Paper house challenge</button></div><div class="filters" id="designFilters" aria-label="Filter designs by hazard"></div><div id="studies"></div><p class="studyFoot">Original model studies for discussion. Each links to a documented reference and a community profile. Full-scale design requires local professional review.</p></section>
+<section id="workshops">
+<div class="row"><h2>Disaster 101</h2><button id="more" class="pill" aria-expanded="false" aria-controls="grid">View all workshops</button></div>
+<div id="grid"></div>
+</section>
+<section id="communities">
+<h2>Community directory</h2><p class="credit">Curated by <b>Prapawit Intun (Pam)</b></p>
+<p class="sub">Explore 100 community projects and local initiatives. Each profile pairs a documented example with a workshop idea. The groups featured here are independent of Co-Ready.</p>
+<div id="map"><div class="atlasHeading"><h3>World map</h3><span id="mapCount" role="status"></span><button id="mapClear" hidden>Clear filters</button></div><div class="tools"><div class="filters" id="filters" aria-label="Filter by hazard"></div><div class="lookup"><select id="region" aria-label="Filter by region"><option value="">All regions</option></select><select id="place" aria-label="Filter by country, area or U.S. state"></select><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" aria-label="Search communities" id="query" placeholder="Search by place or group"></label></div></div>
+<div class="atlasLayout">
+<div class="atlasLeft">
+<div class="mapControls"><button id="worldReset">World view</button><button id="fitMap">Fit results</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button></div>
+<div id="viewport" tabindex="0" role="group" aria-label="Community world map. Use plus and minus to zoom and arrow keys to pan. All projects are also available in the project selector.">
+<canvas id="world" aria-hidden="true"></canvas><div id="pins"></div><div id="mapTip" hidden></div>
+</div>
+<div class="atlasHelp"><p>Select a dot for a project or a number for a group. Zoom in and drag to explore.</p><p>Approximate locations only. Regional programs use representative points. <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="world-atlas-license.txt" target="_blank" rel="noopener">World Atlas</a></p></div>
+</div>
+<div id="atlasSidebar"><label for="mapChoice" id="pickLabel">Choose a project</label><select id="mapChoice" aria-label="Choose a project on the map"></select><div id="mapInfo" aria-live="polite"></div></div>
+</div><p class="mapDisclaimer">Co-Ready diagrams illustrate a design idea or a workshop exercise. Use official local information for navigation and emergency planning.</p>
+</div><div class="directoryStatus"><span id="summary" role="status"></span><button id="clear" hidden>Clear filters</button></div><div id="list"></div><div class="browse"><button class="pill yellow" id="nextBatch" aria-controls="list" hidden>Show 10 more</button><button class="pill" id="expand" aria-controls="list" hidden>Show all profiles</button></div></section>
+<section id="resources"><h2>Field guides</h2>
+<div class="resources"><div class="pic trip middle" role="img" aria-label="Illustration of residents annotating a map"></div>
+<div><h3>Bring the conversation to the table</h3>
+<p>Print a workshop plan, bring a paper map and invite people who use the space every day. Ask what they would change and agree on when you’ll report back.</p>
+<button class="pill yellow" data-work="0">Earthquake workshop kit</button>
+<div class="guides">
+<a target="_blank" rel="noopener" href="https://www.ifrc.org/document/participatory-approach-safe-shelter-awareness-passa-manual">Participatory shelter planning <span>IFRC</span></a>
+<a target="_blank" rel="noopener" href="https://www.ifrc.org/public-awareness-and-public-education-disaster-risk-reduction">Household preparedness <span>IFRC</span></a>
+<a target="_blank" rel="noopener" href="https://tsunami.ioc.unesco.org/en/tsunami-ready?hub=48">Tsunami Ready communities <span>UNESCO-IOC</span></a>
+<button data-water>Data centers and local water use <span>Discussion guide</span></button>
+</div>
+</div></div>
+</section>
+<section class="bottom"><h2>What would you<br>change first?</h2><div><p>Keep a private record of an observation, a proposed change and the response you receive. Bring it to your next community meeting.</p><button class="pill" data-note>Add a field note</button></div></section>
+</main>
+<footer><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Co-Ready</a><p>For preparedness workshops only. In an emergency, follow local authorities and official alerts.<br>Workshop images are AI illustrations. The directory links to documented programs.</p><button data-about>About the project</button></footer>
+<dialog id="panel" aria-labelledby="title"><div class="bar"><span id="context"></span><button id="close" aria-label="Close dialog">×</button></div><div id="body"></div></dialog>
+<div id="print"></div>
+<script src="directory.js"></script><script src="app.js"></script><script src="geometry.js"></script><script src="locations.js"></script><script src="land.js"></script><script src="atlas.js"></script></body></html>
